@@ -1,26 +1,191 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 236 33% 8%;
+    --foreground: 210 40% 98%;
+    --card: 232 41% 12%;
+    --card-foreground: 210 40% 98%;
+    --muted: 233 36% 18%;
+    --muted-foreground: 220 13% 69%;
+    --input: 232 26% 26%;
+    --border: 231 36% 24%;
+    --primary: 200 100% 68%;
+    --primary-foreground: 226 54% 6%;
+    --secondary: 266 54% 50%;
+    --secondary-foreground: 210 40% 98%;
+    --accent: 161 72% 55%;
+    --accent-foreground: 226 54% 6%;
+    --success: 150 78% 46%;
+    --success-foreground: 214 100% 12%;
+    --destructive: 350 89% 60%;
+    --destructive-foreground: 210 40% 98%;
+    --radius: 1rem;
+  }
+
+  @media (prefers-color-scheme: light) {
+    :root {
+      --background: 220 33% 98%;
+      --foreground: 234 21% 12%;
+      --card: 0 0% 100%;
+      --card-foreground: 234 21% 12%;
+      --muted: 220 23% 93%;
+      --muted-foreground: 225 14% 47%;
+      --input: 220 23% 90%;
+      --border: 220 18% 85%;
+      --primary: 218 85% 55%;
+      --primary-foreground: 0 0% 100%;
+      --secondary: 256 64% 46%;
+      --secondary-foreground: 0 0% 100%;
+      --accent: 162 65% 47%;
+      --accent-foreground: 0 0% 0%;
+      --success: 146 64% 38%;
+      --success-foreground: 220 33% 96%;
+      --destructive: 350 84% 58%;
+      --destructive-foreground: 0 0% 100%;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@theme {
+  --color-background: hsl(var(--background) / <alpha-value>);
+  --color-foreground: hsl(var(--foreground) / <alpha-value>);
+  --color-card: hsl(var(--card) / <alpha-value>);
+  --color-card-foreground: hsl(var(--card-foreground) / <alpha-value>);
+  --color-muted: hsl(var(--muted) / <alpha-value>);
+  --color-muted-foreground: hsl(var(--muted-foreground) / <alpha-value>);
+  --color-input: hsl(var(--input) / <alpha-value>);
+  --color-border: hsl(var(--border) / <alpha-value>);
+  --color-primary: hsl(var(--primary) / <alpha-value>);
+  --color-primary-foreground: hsl(var(--primary-foreground) / <alpha-value>);
+  --color-secondary: hsl(var(--secondary) / <alpha-value>);
+  --color-secondary-foreground: hsl(var(--secondary-foreground) / <alpha-value>);
+  --color-accent: hsl(var(--accent) / <alpha-value>);
+  --color-accent-foreground: hsl(var(--accent-foreground) / <alpha-value>);
+  --color-success: hsl(var(--success) / <alpha-value>);
+  --color-success-foreground: hsl(var(--success-foreground) / <alpha-value>);
+  --color-destructive: hsl(var(--destructive) / <alpha-value>);
+  --color-destructive-foreground: hsl(var(--destructive-foreground) / <alpha-value>);
+  --radius: var(--radius);
+}
+
+@layer base {
+  * {
+    @apply border-border scroll-smooth;
+  }
+
+  html {
+    @apply scroll-smooth antialiased;
+    color-scheme: light dark;
+  }
+
+  body {
+    font-family: var(--font-sans), "Sora", system-ui;
+    @apply bg-background text-foreground min-h-screen selection:bg-primary/30 selection:text-primary-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::selection,
+  ::-moz-selection {
+    background-color: hsl(var(--secondary) / 0.85);
+    color: hsl(var(--secondary-foreground));
+  }
+
+  textarea::selection,
+  textarea::-moz-selection,
+  pre::selection,
+  pre::-moz-selection,
+  code::selection,
+  code::-moz-selection {
+    background-color: hsl(var(--primary) / 0.95);
+    color: hsl(var(--primary-foreground));
+  }
+
+  select {
+    appearance: none;
+    background-color: hsl(var(--card) / 0.9);
+    border: 1px solid hsl(var(--border) / 0.8);
+    border-radius: var(--radius);
+    color: hsl(var(--foreground));
+    padding: 0.75rem 2.75rem 0.75rem 1rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+    min-width: 12rem;
+    background-image: linear-gradient(45deg, transparent 50%, hsl(var(--foreground)) 50%),
+      linear-gradient(135deg, hsl(var(--foreground)) 50%, transparent 50%);
+    background-position: calc(100% - 20px) calc(50% - 2px), calc(100% - 14px) calc(50% - 2px);
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    box-shadow: 0 10px 30px rgba(15, 23, 42, 0.35);
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  select:focus-visible {
+    border-color: hsl(var(--primary));
+    box-shadow: 0 0 0 2px hsl(var(--primary) / 0.3), 0 15px 40px rgba(15, 23, 42, 0.4);
+    outline: none;
+  }
+
+  option {
+    background-color: hsl(var(--card));
+    color: hsl(var(--foreground));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .heading-font {
+    font-family: var(--font-heading), "Space Grotesk", sans-serif;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-card/50 backdrop-blur-xl border border-border shadow-lg;
+  }
+
+  .hero-surface {
+    background: radial-gradient(circle at top left, hsl(var(--secondary) / 0.35), transparent 60%),
+      radial-gradient(circle at 80% 20%, hsl(var(--accent) / 0.25), transparent 55%),
+      linear-gradient(145deg, hsl(var(--background)), hsl(var(--card)) 65%);
+  }
+
+  .grid-overlay {
+    position: relative;
+  }
+
+  .grid-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(
+        rgba(255, 255, 255, 0.04) 1px,
+        transparent 1px
+      ),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(circle at center, black, transparent 75%);
+    pointer-events: none;
+  }
+
+  .panel {
+    @apply rounded-3xl border border-white/10 bg-card/70 backdrop-blur-2xl shadow-[0_20px_80px_rgba(0,0,0,0.35)];
+  }
+
+  .code-block {
+    @apply rounded-2xl bg-black/60 text-white/90 p-6 font-mono text-sm border border-white/10 shadow-inner;
+  }
+
+  .section-padding {
+    @apply py-24 sm:py-28;
+  }
+
+  .section-shell {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  .stat-card {
+    @apply rounded-2xl border border-white/10 bg-white/5 p-6 text-left backdrop-blur-2xl;
+  }
 }
